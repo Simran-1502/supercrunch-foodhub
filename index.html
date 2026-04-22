@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Crunch - Online Food Delivery</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo" onclick="showPage('home')">
+            Super<span>Crunch</span>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-actions">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" onclick="showPage('menu')" class="nav-link" data-page="menu">Menu</a></li>
+                <li><a href="#" onclick="showPage('cart')" class="nav-link" data-page="cart">
+                    Cart <span class="cart-badge" id="cart-badge">0</span>
+                </a></li>
+                <li><a href="#" onclick="showPage('orders')" class="nav-link" data-page="orders">Orders</a></li>
+            </ul>
+            <div class="account-area" id="account-area">
+                <button class="btn btn-outline btn-auth" id="auth-open-btn" type="button" onclick="openAuthModal('login')">Login</button>
+                <div class="account-chip hidden" id="account-chip">
+                    <div>
+                        <span class="account-label">Signed in as</span>
+                        <strong id="account-name"></strong>
+                    </div>
+                    <button type="button" class="account-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="page active" id="page-home">
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Live delivery in your city</div>
+            <h1>Food you <em>crave</em>,<br />delivered fast</h1>
+            <p>Browse top local restaurants, order in seconds, and get it delivered to your door hot and fresh.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="showPage('menu')">Order Now</button>
+                <button class="btn btn-outline" onclick="showPage('menu')">View Menu</button>
+            </div>
+            <div class="offer-badge">
+                <strong>5% OFF</strong> on orders above Rs.150
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card-stack">
+                <div class="hero-food-card"><span>Burger</span><strong>Rs.249</strong></div>
+                <div class="hero-food-card hero-food-card--mid"><span>Pizza</span><strong>Rs.299</strong></div>
+                <div class="hero-food-card"><span>Tacos</span><strong>Rs.189</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Restaurants</span></div>
+        <div class="stat"><span class="stat-num">25 min</span><span class="stat-label">Avg delivery</span></div>
+        <div class="stat"><span class="stat-num">4.8 star</span><span class="stat-label">User rating</span></div>
+        <div class="stat"><span class="stat-num">50k+</span><span class="stat-label">Happy customers</span></div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Browse by Category</h2>
+        <div class="category-grid" id="home-categories"></div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Featured Dishes</h2>
+            <a href="#" class="see-all" onclick="showPage('menu')">See all</a>
+        </div>
+        <div class="menu-grid" id="featured-items"></div>
+    </section>
+</main>
+
+<main class="page" id="page-menu">
+    <div class="page-header">
+        <h1>Our Menu</h1>
+        <p>Fresh ingredients, bold flavours and your favourites in one place.</p>
+    </div>
+
+    <div class="offer-strip">
+        <strong>5% discount</strong> applies automatically on orders above Rs.150
+    </div>
+
+    <div class="filter-bar" id="category-filters"></div>
+    <div class="menu-grid" id="menu-items"></div>
+</main>
+
+<main class="page" id="page-cart">
+    <div class="page-header">
+        <h1>Your Cart</h1>
+        <p>Review your items and place your order.</p>
+    </div>
+
+    <div class="cart-layout">
+        <div class="cart-items-section">
+            <div id="cart-items-container"></div>
+        </div>
+        <aside class="cart-summary" id="cart-summary"></aside>
+    </div>
+</main>
+
+<main class="page" id="page-orders">
+    <div class="page-header">
+        <h1>My Orders</h1>
+        <p>Your recent orders stay here for this session or account.</p>
+    </div>
+    <div id="orders-container"></div>
+</main>
+
+<main class="page" id="page-confirmation">
+    <div class="confirmation-wrap">
+        <div class="confirmation-icon">Order placed</div>
+        <h1>Order Confirmed</h1>
+        <p class="conf-subtitle">Your food is being prepared right now.</p>
+        <div class="confirmation-card" id="confirmation-details"></div>
+        <div class="conf-actions">
+            <button class="btn btn-primary" onclick="showPage('orders')">View My Orders</button>
+            <button class="btn btn-outline" onclick="showPage('home')">Back to Home</button>
+        </div>
+    </div>
+</main>
+
+<div class="modal hidden" id="auth-modal">
+    <div class="modal-backdrop" onclick="closeAuthModal()"></div>
+    <div class="modal-panel">
+        <button class="modal-close" type="button" onclick="closeAuthModal()">x</button>
+        <div class="auth-switcher">
+            <button class="auth-tab active" id="login-tab" type="button" onclick="switchAuthMode('login')">Login</button>
+            <button class="auth-tab" id="register-tab" type="button" onclick="switchAuthMode('register')">Register</button>
+        </div>
+        <div class="auth-copy">
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">Login to keep your cart and orders connected to your account.</p>
+        </div>
+        <form id="auth-form" class="auth-form">
+            <div class="form-group auth-register-field hidden">
+                <label for="register-name">Full Name *</label>
+                <input id="register-name" type="text" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+                <label for="auth-email">Email *</label>
+                <input id="auth-email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+                <label for="auth-password">Password *</label>
+                <input id="auth-password" type="password" placeholder="Enter password" required />
+            </div>
+            <div class="form-group auth-register-field hidden">
+                <label for="register-phone">Phone</label>
+                <input id="register-phone" type="tel" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group auth-register-field hidden">
+                <label for="register-address">Address</label>
+                <textarea id="register-address" rows="3" placeholder="House, street, city"></textarea>
+            </div>
+            <button class="place-order-btn" id="auth-submit-btn" type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
